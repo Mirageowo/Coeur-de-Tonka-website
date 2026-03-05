@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <script src="https://code.jquery.com/jquery-3.6.4.slim.min.js"
+        integrity="sha256-a2yjHM4jnF9f54xUQakjZGaqYs/V1CYvWpoqZzC2/Bw=" crossorigin="anonymous"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cœur de Tonka. La boutique en ligne</title>
+    <style>
+        :root {
+            --primaire: #4C3A2E;
+            --secondaire: #F2DC5D;
+            --survol:#F2DC5D ;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            font-family: "Montserrat", sans-serif;
+            font-size: 80%;
+        }
+
+
+        #header_grand {
+            margin-top: 25px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: left;
+            background-color: var(--secondaire);
+        }
+
+        #header_petit {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: left;
+            position: fixed;
+            width: 100%;
+            background-color: var(--secondaire);
+            transition: all ease 0.35s;
+        }
+
+        #boutique a {
+            color: white;
+            text-transform: uppercase;
+            font-size: 80%;
+            margin: 0 2em 0 0;
+        }
+
+        #boutique a:hover {
+            color: #F2DC5D; 
+        }
+
+        #boutique {
+            height: 30px;
+            background-color: var(--primaire);
+            width: 100%;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: right;
+            position: fixed;
+            top: 0;
+            z-index: 10;
+        }
+
+        #logo_petit {
+            height: 100px;
+            width: 300px;
+        }
+
+        .bt_choix {
+            text-transform: uppercase;
+            display: inline-block;
+            color: white;
+            min-width: 180px;
+            padding: 0.5em 1em;
+            background-color: var(--primaire);
+            margin: 1em;
+            font-family: "Montserrat", sans-serif;
+            font-weight: 500;
+        }
+
+        .bt_choix:hover {
+            background-color: #5aad78;
+            transition: all ease 0.2s;
+        }
+
+        li {
+            display: inline-block;
+        }
+
+        nav ul {
+            list-style-type: none;
+        }
+
+        nav a {
+            color: #4C3A2E;
+            border-bottom: 2px var(--secondaire) solid;
+            font-family: "Montserrat", sans-serif;
+            font-weight:700;
+        }
+
+        nav a:hover {
+            color: #9D7153;
+        }
+
+        a {
+            text-decoration: none;
+            color: #4C3A2E;
+            font-family: "Montserrat", sans-serif;
+            font-weight: 500;
+
+        }
+
+        nav {
+            height: 42px;
+            width: 100%;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: white;
+            box-shadow: #00000019 0 4px 4px;
+            z-index: 5;
+            color: var(--primaire);
+            text-transform: uppercase;
+            border-top: 10px solid #4C3A2E;
+        }
+
+
+        #header_grand,
+        #header_petit {
+
+            z-index: 8;
+        }
+
+        #header_petit img,
+        #header_grand img {
+            max-height: 100%;
+        }
+
+        #header_grand video {
+            max-width: 500px;
+        }
+
+        #liste_produits {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 0 10%;
+            column-gap: 1em;
+            row-gap: 1em;
+        }
+
+        #liste_produits article {
+            text-align: center;
+        }
+
+        #visuel_contenu h1 {
+            text-transform: uppercase;
+            color: white;
+            rotate: -180deg;
+            background-color: #2E221B;
+            padding: 4px;
+        }
+
+        #logo video {
+            height: 400px;
+        }
+
+        #logo {
+            margin: 0 auto;
+        }
+
+        #visuel_contenu {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        article img {
+            max-width: 100%;
+
+        }
+
+        article img:hover {
+
+            transition: all ease 0.2s;
+            animation: zoomEffect 1.3s ease-in-out
+        }
+
+        article {
+            background-color: white;
+            min-width: 250px;
+            width: 20%;
+            max-width: 350px;
+            margin: 0.5em;
+            padding: 1em;
+            border: 1px solid var(--secondaire);
+            min-height: 400px;
+            box-shadow: var(--secondaire) 0 0 10px;
+        }
+
+        article:hover {
+           
+            transition: all ease 1s;
+            box-shadow: var(--secondaire) 0 0 30px;
+        }
+
+        article h2 {
+            color:#725846 ;
+            font-size: 17px;
+            padding-top: 10px;
+    
+        }
+
+        article p {
+            color: #9D7153;
+            padding-top: 10px;
+            font-weight: 500;
+            font-size: 85%
+        
+            
+        }
+
+        #visuel_contenu {
+            rotate: 180deg;
+            background-image: url(images/banner.jpg);
+            background-position: center;
+            background-size: cover;
+            height: 250px;
+        
+        }
+
+        #navigation {
+            text-align: center;
+            height: 35px;
+            margin: 2em 0
+        }
+
+        #navigation li {
+            padding: 8px;
+        }
+
+        #navigation li:hover {
+            background-color: var(--primaire);
+            cursor: pointer;
+        }
+
+        #navigation li:hover a { color: #fff; }
+
+        .scroll_header {
+            top: 25px
+        }
+
+        .rien_header {
+            top: -128px
+        }
+
+        .scroll_nav {
+            position: fixed;
+            top: 105px
+        }
+
+        form {
+            margin: 2em
+        }
+        
+        
+        .compte-img {
+            height: 34px;
+            width: 34px;
+            
+        }
+
+        #compte-texte {
+            color: white;
+            height: 30px;
+            width: 30px;
+            position: relative;
+            top: -10px;
+            right: 16px;
+        }
+        
+        .panier-img {
+            margin-right: 20px;
+            height: 20px;
+            width: 20px;
+            position: relative;
+            top: -6px;
+            
+        }
+
+        
+        #panier-texte {
+            color: white;
+            height: 30px;
+            width: 30px;
+            position: relative;
+            top: -10px;
+            right: 30px;
+        }
+        
+        .pate-img {
+            height: 245px;
+        }
+        
+        .tablette-prenium-img {
+            height: 232px;
+        }
+        
+        .meert-img {
+            height: 223px;
+        }
+        
+        .copeaux-img {
+            height: 231px;
+        }
+
+        .coffret-img{
+            height: 225px;
+        }
+
+        .omnom-img{
+            height: 201px;
+        }
+
+        #poulain-img{
+            height: 258px;
+        }
+
+
+        .selected a {
+            margin: 5px;
+        }
+
+        
+        .text-footer a{
+            text-decoration: underline;
+            color:#fff;
+        }
+        
+        
+        footer {
+            height: 360px;
+            background-color: var(--primaire);
+            padding:50px;
+            color: #fff; 
+        }
+
+
+        @keyframes zoomEffect {
+        0% {
+            transform: scale(1); /* État initial, sans zoom */
+        }
+        50% {
+            transform: scale(1.1); /* Zoom à 120% à mi-chemin de l'animation */
+        }
+        100% {
+            transform: scale(1); /* Retour à la taille normale à la fin de l'animation */
+        }
+        }
+
+       
+       </style>
+</head>
+
+<body>
+    <header>
+        <div id="boutique">
+            <ul>
+                <li><a href="#"><img class="compte-img"src="images/compte.png"></a></li>
+                <li><a href="#" id="compte-texte">compte</a></li>
+                <li><a href="#"><img class="panier-img"src="images/panier.png"></a></li>
+                <li><a href="#" id="panier-texte">panier</a></li>
+            </ul>
+        </div>
+        <div id="header_grand">
+            <div id="logo">
+                <video autoplay muted>
+                    <source src="images/CoeurDeTonka_Animation.mp4" type="video/mp4">
+                </video>
+            </div>
+        </div>
+        <div id="header_petit" class="rien_header">
+            <img src="images/CoeurDeTonka_logo_petit.jpg">
+        </div>
+        <nav class="rien">
+            <ul>
+                <li class="selected"><a href="#">Trouvez ma boutique</a> |</li>
+                <li class="selected"><a href="#">Informations</a> |</li>
+                <li class="selected"><a href="#">Nos produits</a> |</li>
+                <li class="selected"><a href="#">Soldes</a> |</li>
+                <li class="selected"><a href="#">Cadeaux</a></li>
+            </ul>
+        </nav>
+    </header>
+    <section id="contenu">
+        <div id="visuel_contenu">
+            <h1>Notre sélection gourmande</h1>
+        </div>
+
+        <form class="liste" method="get">
+            <select name="orderby" class="orderby" aria-label="Commande">
+                <option value="popularity" selected="selected">Tri par popularité</option>
+                <option value="rating">Tri par notes moyennes</option>
+                <option value="date">Tri du plus récent au plus ancien</option>
+                <option value="price">Tri par tarif croissant</option>
+                <option value="price-desc">Tri par tarif décroissant</option>
+            </select>
+            <input type="hidden" name="page" value="1">
+        </form>
+
+        <div id="liste_produits">
+            <article>
+                <img id="poulain-img"src="images/1848-bio-noir-70_001.jpg">
+                <h2>Tablette de chocolat Poulain</h2>
+                <p>Poulain 1848 Bio Noir 70 %, 100 g</p>
+                <a href="#" class="bt_choix">Je craque !</a>
+            </article>
+            <article>
+                <img class="pate-img" src="images/pate-a-tartiner.jpg">
+                <h2>Pâte à tartiner <br>Beussent Lachelle</h2>
+                <p>Maison à 100% avec noisettes du Piémont et pur beurre de cacao</p>
+                <a href="#" class="bt_choix">Je craque !</a>
+            </article>
+            <article>
+                <img class="coffret-img" src="images/coffrets_choco.jpg">
+                <h2>Coffret avec un assortiment de 24 chocolats Castelanne</h2>
+                <p>Calendrier de l'avent revisité,<br> un jour un chocolat</p>
+                <a href="#" class="bt_choix">Je craque !</a>
+            </article>
+            <article>
+                <img class="tablette-prenium-img" src="images/tablette-premium-praliné.jpg">
+                <h2>Tablette de chocolat praliné noisettes lait</h2>
+                <p>Une tablette chocolat au lait fourrée avec un praliné maison <br> aux noisettes du Piémont</p>
+                <a href="#" class="bt_choix">Je craque !</a>
+            </article>
+            <article>
+                <img id="poudre-ouganda"src="images/poudre-de-cacao-avec-un-grand-cru-ouganda-80-saveur-caramel.jpg">
+                <h2>Poudre de cacao <br>Guillaume Vicent</h2>
+                <p>Grand cru Ouganda 80 %,<br>saveur caramel</p>
+                <a href="#" class="bt_choix">Je craque !</a>
+            </article>
+            <article>
+                <img src="images/assortiment-de-5-tablettes-grand-cru.jpg">
+                <h2>Kit de 5 tablettes, Le chocolat des Français</h2>
+                <p>Recettes avec fèves rares, primées<br>aux Chocolate Awards</p>
+                <a href="#" class="bt_choix">Je craque !</a>
+            </article>
+            <article>
+                <img src="images/cacao_beans.jpg">
+                <h2>Fèves de cacao <br>Casa Kakau</h2>
+                <p>Fèves de cacao crues directement<br>originaires d'Équateur, 200g</p>
+                <a href="#" class="bt_choix">Je craque !</a>
+            </article>
+            <article>
+                <img src="images/hot_cacao.jpg">
+                <h2>Cacao chaud <br> Casa Kakau</h2>
+                <p>poudre de cacao (40%), sucre<br>de canne brun, 200g</p>
+                <a href="#" class="bt_choix">Je craque !</a>
+            </article>
+            <article>
+                <img src="images/Dark-Chocolate-Mint.jpg">
+                <h2>Chocolat noir à la menthe Skelligs</h2>
+                <p>Morceaux de 150g d'épaisseur <br>délicatement ciselés</p>
+                <a href="#" class="bt_choix">Je craque !</a>
+            </article>
+            <article>
+                <img class= "meert-img" src="images/coffret_meert.jpg">
+                <h2>Coffret avec assortiment de chocolats Meert</h2>
+                <p>Assortiment de bonbons <br> de chocolat, 215g</p>
+                <a href="#" class="bt_choix">Je craque !</a>
+            </article>
+            <article>
+                <img class="omnom-img" src="images/omnom-chocolate-milk-of-madagascar.jpg">
+                <h2>Tablette chocolat <br>au lait de Madagascar <br> Omnom</h2>
+                <p>Conçu et fabriqué en Islande, <br>intensité de 45%, 60g </p>
+                <a href="#" class="bt_choix">Je craque !</a>
+            </article>
+            <article>
+                <img class="copeaux-img" src="images/copeaux_choco.png">
+                <h2>Copeaux de chocolat Dolfin</h2>
+                <p>Mix noir et blanc, sachet de 200g</p>
+                <a href="#" class="bt_choix">Je craque !</a>
+            </article>
+
+        </div>
+        <div id="navigation">
+            <ul>
+                <li><a href="#">1</a></li>
+                <li><a href="#">2</a></li>
+                <li><a href="#">3</a></li>
+                <li><a href="#">4</a></li>
+                <li><a href="#">5</a></li>
+                <li><a href="#">6</a></li>
+            </ul>
+        </div>
+    </section>
+    <footer>
+        <div>
+            <h3>Cœur de Tonka inc.</h3><br>
+            <ul class="text-footer">
+                <li><a href="#">Mentions légales</a></li><br><br>
+                <li><a href="#">Nos valeurs</a></li><br><br>
+                <li><a href="#">Partenariats</a></li><br><br>
+                <li><a href="#">Cadeaux</a></li>
+            </ul>
+        </div>
+        <div>
+            <br><br><h3>Notre adresse :</h3> <br> <p><strong>Cœur de Tonka</strong><br>4, rue Jean Lebas</p>60310 Ognolles</p>
+        </div>
+    </footer>
+
+    <script>
+
+
+        window.addEventListener("scroll", () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 340) {
+                $("#header_petit").removeClass("rien_header").addClass("scroll_header");
+
+            } else {
+                $("#header_petit").removeClass("scroll_header").addClass("rien_header");
+            }
+            if (currentScroll > 340) {
+                $("nav").addClass("scroll_nav");
+
+            } else {
+                $("nav").removeClass("scroll_nav");
+            }
+
+
+        });
+    </script>
+</body>
+
+</html>
